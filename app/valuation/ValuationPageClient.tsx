@@ -39,6 +39,9 @@ import { checkValuationStep, describeSubmitError } from "@/lib/lead-form-rules";
 
 import { describeBasis, headlineFor, homeSaleNote, type InstantEstimate } from "@/lib/valuation/present";
 import { ConfidenceGauge } from "@/components/valuation/ConfidenceGauge";
+import { areaGuides } from "@/lib/area-guides";
+
+const coveredAreas = areaGuides.map((guide) => guide.name).join(", ").replace(/, ([^,]*)$/, " and $1");
 
 type AddressOption = { paon: string; saon: string; label: string };
 const NOT_LISTED = "not-listed";
@@ -266,6 +269,10 @@ export default function ValuationPage() {
         />
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10 lg:py-20">
         <div className="max-w-3xl">
+          <p className="mb-8 border-l-2 border-banc-focus pl-4 text-sm leading-relaxed text-banc-muted-readable">
+            Our instant estimate works best in the areas Banc covers: {coveredAreas}. Homes further afield have
+            fewer local sales for us to compare, so figures there may be less accurate.
+          </p>
           {/* Stepper */}
           <div className="mb-6">
             <p className={eyebrow}>
@@ -665,6 +672,9 @@ export default function ValuationPage() {
                           <ConfidenceGauge confidence={estimate.confidence} />
                         </div>
                         <p className="mt-4 text-sm leading-relaxed text-banc-muted-readable">{describeBasis(estimate)}</p>
+                        <p className="mt-2 text-xs leading-relaxed text-banc-muted-readable">
+                          Most accurate across {coveredAreas}; outside these areas, treat it as a rougher guide.
+                        </p>
                         {estimate.homeLastSale && (
                           <div className="mt-4 flex items-start justify-between gap-3 border-t border-banc-dark/15 pt-3 text-sm text-banc-dark">
                             <span className="font-medium">{homeSaleNote(estimate.homeLastSale)}</span>
